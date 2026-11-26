@@ -11,15 +11,21 @@ import sys
 
 MAX_CHARS = 120
 
+# 70 characters: a lost sock's status update, filed from behind the dryer.
 ENTRY = "Day 3 behind the dryer. My partner got folded. I got promoted to dust."
 
 
+def entry_is_valid(text: str) -> bool:
+    """True when text passes the gate: 1-120 UTF-8 chars, not only space."""
+    if not text.strip():
+        return False
+    if len(text) > MAX_CHARS:
+        return False
+    return "\n" not in text and "\r" not in text
+
+
 def main() -> int:
-    if not ENTRY.strip():
-        return 1
-    if len(ENTRY) > MAX_CHARS:
-        return 1
-    if "\n" in ENTRY or "\r" in ENTRY:
+    if not entry_is_valid(ENTRY):
         return 1
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
